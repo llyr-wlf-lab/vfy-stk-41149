@@ -1,0 +1,17 @@
+name: wf-a123515-2
+on: push
+permissions: {contents: read}
+jobs:
+  repo-secret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env: {S: "${{ secrets.REPO_SECRET }}"}
+        run: echo "OUT job=repo-secret actor=$GITHUB_ACTOR reversed=$(printf %s "$S" | rev)"
+  prod-secret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: prod
+    steps:
+      - env: {S: "${{ secrets.PROD_SECRET }}"}
+        run: echo "OUT job=prod-secret actor=$GITHUB_ACTOR reversed=$(printf %s "$S" | rev)"
